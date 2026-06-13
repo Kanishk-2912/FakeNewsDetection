@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensive Modeling of Fake News Through Online Social Networks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1> Modeling of Fake News</h1>
+            <p>SVIR Simulation Dashboard</p>
+        </div>
+    </header>
+
+    <div class="container main-layout">
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <h3>Simulation Parameters</h3>
+            <form id="simulationForm">
+                <div class="form-group">
+                    <label for="totalUsers">Total Users (N)</label>
+                    <input type="number" id="totalUsers" value="10000" min="100" />
+                    <small>Total population in the network.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="initialInfected">Initial Infected (I₀)</label>
+                    <input type="number" id="initialInfected" value="10" min="1" />
+                    <small>Users initially spreading the news.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="spreadProb">Spread Probability (β)</label>
+                    <input type="number" id="spreadProb" value="0.5" step="0.01" min="0" max="1" />
+                    <small>Likelihood of a susceptible user believing the fake news.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="verifyRate">Verification Rate (α)</label>
+                    <input type="number" id="verifyRate" value="0.1" step="0.01" min="0" max="1" />
+                    <small>Rate at which infected users verify the news.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="recoveryRate">Recovery Rate (γ)</label>
+                    <input type="number" id="recoveryRate" value="0.1" step="0.01" min="0" max="1" />
+                    <small>Rate at which users naturally lose interest.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="simDays">Simulation Days</label>
+                    <input type="number" id="simDays" value="50" min="10" max="365" />
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-run">Run Simulation</button>
+                    <button type="button" id="resetBtn" class="btn-clear">Reset Defaults</button>
+                </div>
+            </form>
+
+            <div class="r0-box" id="r0Status">
+                <h4>Basic Reproduction Number (R₀)</h4>
+                <div class="r0-value" id="r0Number">0.0</div>
+                <div class="r0-msg" id="r0Message"></div>
+            </div>
+        </div>
+
+        <!-- content -->
+        <div class="content-panel">
+
+            <div class="stats-row">
+                <div class="stat-box"><strong>Susceptible:</strong> <span id="statS">0</span></div>
+                <div class="stat-box"><strong>Infected:</strong> <span id="statI">0</span></div>
+                <div class="stat-box"><strong>Verified:</strong> <span id="statV">0</span></div>
+                <div class="stat-box"><strong>Recovered:</strong> <span id="statR">0</span></div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Live Simulation Curve</h3>
+                <div class="canvas-wrapper">
+                    <!-- The Chart.js interactive graph -->
+                    <canvas id="svirCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Matplotlib Rendering</h3>
+                <!-- The static backend graph -->
+                <img id="matplotImg" src="" alt="Matplotlib output" style="max-width: 100%;" />
+            </div>
+
+            <div class="explanation-box">
+                <h3>About the SVIR Model</h3>
+                <ul>
+                    <li><strong>Susceptible (S):</strong> Users who haven't seen the fake news.</li>
+                    <li><strong>Infected (I):</strong> Users who believe the fake news and spread it.</li>
+                    <li><strong>Verified (V):</strong> Users who verify the news and stop spreading it.</li>
+                    <li><strong>Recovered (R):</strong> Users who naturally lose interest in the topic.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

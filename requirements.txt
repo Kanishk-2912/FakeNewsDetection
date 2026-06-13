@@ -1,0 +1,4 @@
+Flask==3.0.0
+matplotlib>=3.10.8
+numpy>=1.26.2
+Flask-Cors==4.0.0
